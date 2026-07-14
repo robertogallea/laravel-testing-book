@@ -35,5 +35,6 @@ it('marks a task as completed (fragile version)', function () {
         'completed_at' => $task->completed_at->toISOString(),
         'created_at' => $task->created_at->toISOString(),
         'updated_at' => $task->updated_at->toISOString(),
+        'assigned_to' => $task->assigned_to,
     ]);
 });

@@ -29,4 +29,12 @@ class Task extends Model
     {
         return $this->belongsTo(Project::class);
     }
+
+    /**
+     * @return BelongsTo<User, $this>
+     */
+    public function assignee(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'assigned_to');
+    }
 }

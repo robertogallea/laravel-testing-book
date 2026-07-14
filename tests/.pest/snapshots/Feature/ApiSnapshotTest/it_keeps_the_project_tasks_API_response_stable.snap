@@ -6,7 +6,8 @@
         "status": "draft",
         "completed_at": null,
         "created_at": "2026-01-01T12:00:00.000000Z",
-        "updated_at": "2026-01-01T12:00:00.000000Z"
+        "updated_at": "2026-01-01T12:00:00.000000Z",
+        "assigned_to": null
     },
     {
         "id": 2,
@@ -15,6 +16,7 @@
         "status": "in_progress",
         "completed_at": null,
         "created_at": "2026-01-01T12:00:00.000000Z",
-        "updated_at": "2026-01-01T12:00:00.000000Z"
+        "updated_at": "2026-01-01T12:00:00.000000Z",
+        "assigned_to": null
     }
 ]
