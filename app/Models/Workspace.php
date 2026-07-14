@@ -31,4 +31,16 @@ class Workspace extends Model
             ->withPivot('role')
             ->withTimestamps();
     }
+
+    /**
+     * Get the attributes that should be cast.
+     *
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'subscribed_at' => 'datetime',
+        ];
+    }
 }
