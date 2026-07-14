@@ -5,6 +5,7 @@ use App\Http\Controllers\ShowProjectPageController;
 use App\Http\Controllers\StoreProjectController;
 use App\Http\Controllers\StoreTaskController;
 use App\Http\Controllers\UpdateProjectController;
+use App\Http\Controllers\UpdateWorkspaceLogoController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -36,3 +37,7 @@ Route::post('/workspaces/{workspace}/projects', StoreProjectController::class)
 Route::post('/projects/{project}/tasks', StoreTaskController::class)
     ->middleware(['auth', 'project.member'])
     ->name('tasks.store');
+
+Route::post('/workspaces/{workspace}/logo', UpdateWorkspaceLogoController::class)
+    ->middleware(['auth', 'workspace.member'])
+    ->name('workspaces.logo');
