@@ -4,6 +4,7 @@ use App\Http\Controllers\CompleteTaskController;
 use App\Http\Controllers\ShowProjectPageController;
 use App\Http\Controllers\StoreProjectController;
 use App\Http\Controllers\StoreTaskController;
+use App\Http\Controllers\UpdateProjectController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -23,6 +24,10 @@ Route::patch('/tasks/{task}/complete', CompleteTaskController::class)
 Route::get('/projects/{project}', ShowProjectPageController::class)
     ->middleware(['auth', 'project.member'])
     ->name('projects.show');
+
+Route::patch('/projects/{project}', UpdateProjectController::class)
+    ->middleware(['auth', 'project.member'])
+    ->name('projects.update');
 
 Route::post('/workspaces/{workspace}/projects', StoreProjectController::class)
     ->middleware(['auth', 'workspace.member'])
