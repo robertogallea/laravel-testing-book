@@ -1,0 +1,20 @@
+[
+    {
+        "id": 1,
+        "project_id": 1,
+        "title": "Draft the content",
+        "status": "draft",
+        "completed_at": null,
+        "created_at": "2026-01-01T12:00:00.000000Z",
+        "updated_at": "2026-01-01T12:00:00.000000Z"
+    },
+    {
+        "id": 2,
+        "project_id": 1,
+        "title": "Review the design",
+        "status": "in_progress",
+        "completed_at": null,
+        "created_at": "2026-01-01T12:00:00.000000Z",
+        "updated_at": "2026-01-01T12:00:00.000000Z"
+    }
+]
