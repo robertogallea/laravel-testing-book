@@ -3,6 +3,7 @@
 use App\Http\Controllers\CompleteTaskController;
 use App\Http\Controllers\ShowProjectPageController;
 use App\Http\Controllers\StoreProjectController;
+use App\Http\Controllers\StoreTaskController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -26,3 +27,7 @@ Route::get('/projects/{project}', ShowProjectPageController::class)
 Route::post('/workspaces/{workspace}/projects', StoreProjectController::class)
     ->middleware(['auth', 'workspace.member'])
     ->name('projects.store');
+
+Route::post('/projects/{project}/tasks', StoreTaskController::class)
+    ->middleware(['auth', 'project.member'])
+    ->name('tasks.store');
