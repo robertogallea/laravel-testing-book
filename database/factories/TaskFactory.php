@@ -33,4 +33,19 @@ class TaskFactory extends Factory
             'status' => TaskStatus::InProgress,
         ]);
     }
+
+    public function completed(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'status' => TaskStatus::Completed,
+            'completed_at' => now(),
+        ]);
+    }
+
+    public function archived(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'status' => TaskStatus::Archived,
+        ]);
+    }
 }
