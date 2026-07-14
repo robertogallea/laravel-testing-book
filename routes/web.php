@@ -1,6 +1,8 @@
 <?php
 
 use App\Http\Controllers\CompleteTaskController;
+use App\Http\Controllers\ShowProjectPageController;
+use App\Http\Controllers\StoreProjectController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -16,3 +18,11 @@ Route::get('/login', function () {
 Route::patch('/tasks/{task}/complete', CompleteTaskController::class)
     ->middleware('auth')
     ->name('tasks.complete');
+
+Route::get('/projects/{project}', ShowProjectPageController::class)
+    ->middleware(['auth', 'project.member'])
+    ->name('projects.show');
+
+Route::post('/workspaces/{workspace}/projects', StoreProjectController::class)
+    ->middleware(['auth', 'workspace.member'])
+    ->name('projects.store');
