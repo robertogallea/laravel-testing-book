@@ -16,7 +16,7 @@ class InviteUserToWorkspace
             return;
         }
 
-        $workspace->members()->attach($user, ['role' => $role->value]);
+        $workspace->members()->attach($user, ['role' => $role]);
 
         Mail::to($user)->send(new WorkspaceInvitationMail($workspace, $role));
     }

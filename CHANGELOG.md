@@ -1,115 +1,113 @@
 # Changelog
 
-Mappa tra i tag di questo repository e i capitoli/fasi del libro *Laravel Testing
-- Deploy senza paura e senza compromessi*. Solo `code/` (il progetto Laravel di
-esempio, il SaaS di gestione progetti multi-tenant con Workspace/Project/Task)
-e' versionato qui: il testo del libro e la relativa documentazione vivono nel
-repository del libro (`laravel-testing/`, presumendo un checkout come sibling
-di questo repository per i link qui sotto).
+Mapping between this repository's tags and the chapters and stages of *Laravel
+Testing - Deploy Without Fear or Compromise*. Only the example Laravel project
+(`code/`, a multi-tenant Workspace/Project/Task management SaaS) is versioned
+here. This changelog is self-contained and does not link to book-source
+documents outside this repository.
 
-## Come e' stata ricostruita questa storia
+## How this history was reconstructed
 
-Il repository del libro conteneva lo stato FINALE della codebase in un unico
-commit (`Initial version`). Questa storia e' stata ricostruita a ritroso
-capitolo per capitolo (fase per fase dove la specifica del capitolo lo
-prevede), deducendo quale sottoinsieme di file corrispondesse a quale stadio
-da: le sezioni "Requisiti"/"Fasi di scrittura" di ogni `docs/chapters/chapter-N/
-capitolo-N.md`, le note di avanzamento del libro, e l'ispezione diretta del
-codice finale.
+The book repository contained the FINAL codebase in one commit (`Initial
+version`). This history was reconstructed backwards, chapter by chapter (and
+stage by stage where the specification calls for it), by identifying which set
+of files belongs to each stage from the book's requirements and writing-stage
+notes, its progress notes, and direct inspection of the final code.
 
-Decisioni e semplificazioni dichiarate:
+Declared decisions and simplifications:
 
-- **Ambito**: solo `code/`. Il libro stesso (`chapters/`, `book.md`, ecc.) non
-  e' in questo repository.
-- **`composer.json`/`composer.lock` costanti**: non esiste uno storico Git
-  originale da cui derivare un lockfile storicamente accurato per ogni tag
-  (es. senza `laravel/sanctum` prima del capitolo 2); ricrearlo a mano per
-  ogni tag non sarebbe stato ne' verificabile ne' utile. Restano quindi
-  identici alla versione finale fin dal tag `chapter-00`.
-- **Testo in inglese fin dall'inizio**: descrizioni `it()`, commenti e
-  variabili sono gia' in inglese in ogni commit, comprese le fasi piu'
-  antiche. Nella storia reale del progetto, i test dei capitoli 4/5/6 sono
-  stati scritti in origine con descrizioni `it()` in italiano e rinominati in
-  inglese in una revisione successiva (2/7/2026): non essendo un cambiamento
-  di comportamento ne' di struttura, questa ricostruzione non introduce tag
-  dedicati a quella revisione e mostra direttamente il testo finale.
-- **Capitoli senza modifiche a `code/`**: 0, 8, 9, 10, 11. Verificato
-  ispezionando le specifiche (nessuna fase vi istruisce a modificare
-  `code/`) e il codice finale (nessun `.github/workflows/`, nessuna
-  configurazione di mutation testing applicata, nessun artefatto di
-  parallelizzazione in `tests/Pest.php`). Questi tag puntano allo stesso
-  commit del capitolo precedente con codice reale (7).
-- **`maintenance-chapter-04-addendum`**: un cambiamento dichiarato nelle note
-  del libro come avvenuto *dopo* la stesura completa dei 12 capitoli
-  (`WorkspaceRole::canUpdateProjects()`, refactor di `ProjectPolicy`, il primo
-  vero test in `tests/Unit`). Non e' riconducibile a nessuna fase di nessun
-  capitolo, quindi e' un tag a parte, cronologicamente in coda.
-- **File che si evolvono su piu' fasi/capitoli**: alcuni file vengono creati
-  in una fase e modificati in una fase successiva, anche di un capitolo
-  diverso (es. `CompleteTask.php`: creato cap. 4 fase 1 senza evento ne'
-  guardia, evento aggiunto cap. 5 fase 3, guardia di idempotenza aggiunta
-  cap. 7 fase 3). Ogni tag mostra lo stato del file esattamente come sarebbe
-  dovuto essere a quel punto della narrazione, non lo stato finale.
+- **Scope:** only `code/`. The book itself (`chapters/`, `book.md`, and so on)
+  is not in this repository.
+- **Constant `composer.json` and `composer.lock`:** no original Git history
+  exists from which to derive a historically accurate lockfile for every tag
+  (for example, without `laravel/sanctum` before chapter 2). Reconstructing it
+  manually would be neither verifiable nor useful, so both files remain at
+  their final-version contents from `chapter-00` onwards.
+- **English text from the beginning:** `it()` descriptions, comments, and
+  variables are English in every commit, including the earliest stages. In the
+  actual project history, the chapter 4, 5, and 6 tests were originally written
+  with Italian `it()` descriptions and renamed in a later revision (2026-07-02).
+  Since this is neither a behavior nor a structural change, the reconstruction
+  does not add dedicated tags for it and shows the final wording directly.
+- **Chapters without `code/` changes:** 0, 8, 9, 10, and 11. This was verified
+  from the specifications (no stage instructs a code change) and the final
+  code (no `.github/workflows/`, mutation-testing configuration, or
+  parallelization artefact in `tests/Pest.php`). These tags therefore point to
+  the same commit as the previous chapter with actual code (7).
+- **`maintenance-chapter-04-addendum`:** a post-book change described in the
+  book notes (`WorkspaceRole::canUpdateProjects()`, a `ProjectPolicy` refactor,
+  and the first real test in `tests/Unit`). It does not belong to a chapter
+  stage, so it has a separate tag at the end of the timeline.
+- **`maintenance-enum-case-bindings`:** a later maintenance revision that
+  passes backed enum cases directly to Laravel APIs that serialize them for SQL
+  bindings and JSON assertions. It also does not correspond to one book stage.
+- **Files that evolve across stages or chapters:** some files are created in
+  one stage and changed in a later stage, sometimes in a different chapter (for
+  example, `CompleteTask.php` is created in chapter 4 step 1 without an event
+  or guard; an event is added in chapter 5 step 3 and the idempotency guard in
+  chapter 7 step 3). Every tag shows the state that belongs to that point in
+  the narrative, not the final state.
 
-## Verifica
+## Verification
 
-Per ogni tag: nessun errore di sintassi PHP (`php -l` su tutti i file),
-migrazioni eseguibili da zero (`php artisan migrate:fresh`), suite Pest verde
-con il numero di test atteso per quello stadio, e nessuna funzionalita' di
-capitoli successivi presente in anticipo (verificato a campione: niente
-Sanctum/Action/Policy al cap. 1, niente Mail/Notification/Event/Job al cap. 2
-e 4, niente `scopeNotArchived`/guardia di idempotenza al cap. 6, niente
-`canUpdateProjects`/`tests/Unit` reale prima dell'addendum).
+For every tag: no PHP syntax errors (`php -l` over all files), migrations run
+from scratch (`php artisan migrate:fresh`), the Pest suite passes with the
+expected test count for that stage, and no later-chapter capability is present
+early. Sample checks include no Sanctum/Action/Policy in chapter 1, no
+Mail/Notification/Event in chapters 2 and 4, and no `scopeNotArchived`,
+idempotency guard, `canUpdateProjects`, or real `tests/Unit` before their
+respective stages.
 
-## Mappa tag -> capitolo/fase
+## Tag-to-chapter/stage map
 
-| Tag | Capitolo/Fase | Descrizione | Specifica |
-|---|---|---|---|
-| `chapter-00` | 0 - Introduzione | Nessun codice applicativo: scheletro Laravel minimo (config, migrazioni users/cache/jobs, modello User vanilla). Capitolo editoriale. | [capitolo-0.md](../laravel-testing/docs/chapters/chapter-0/capitolo-0.md) |
-| `chapter-01-step-01` | 1, Fase 1 | Apertura e il problema dei test fragili: enum, modelli, migrazioni, factory iniziali, `CompleteTaskController` inline, `FragileCompleteTaskTest`/`CompleteTaskTest`. | [capitolo-1.md](../laravel-testing/docs/chapters/chapter-1/capitolo-1.md) |
-| `chapter-01-step-04` | 1, Fase 4 | Pest vs PHPUnit: `CompleteTaskPhpUnitTest`, stesso scenario in stile PHPUnit. | [capitolo-1.md](../laravel-testing/docs/chapters/chapter-1/capitolo-1.md) |
-| `chapter-01` | 1 - Testare il comportamento, non l'implementazione | Capitolo completo. | [capitolo-1.md](../laravel-testing/docs/chapters/chapter-1/capitolo-1.md) |
-| `chapter-02-step-01` | 2, Fase 1 | Sanctum, `User` (HasApiTokens/belongsToWorkspace/roleIn), `EnsureProjectMember`, `routes/api.php`, `Auth/AuthenticationTest`. | [capitolo-2.md](../laravel-testing/docs/chapters/chapter-2/capitolo-2.md) |
-| `chapter-02-step-02` | 2, Fase 2 | `ListProjectTasksController` (senza filtro archiviati), pagina progetto, `StoreProjectController`, `EnsureWorkspaceMember`, `ResponseAssertionsTest`. | [capitolo-2.md](../laravel-testing/docs/chapters/chapter-2/capitolo-2.md) |
-| `chapter-02-step-03` | 2, Fase 3 | `StoreTaskRequest`/`StoreTaskController`, `TaskValidationTest` (incluso il falso positivo). | [capitolo-2.md](../laravel-testing/docs/chapters/chapter-2/capitolo-2.md) |
-| `chapter-02-step-04` | 2, Fase 4 | `ProjectPolicy` (versione inline), `UpdateProjectController`, `AccessControlTest`. | [capitolo-2.md](../laravel-testing/docs/chapters/chapter-2/capitolo-2.md) |
-| `chapter-02-step-05` | 2, Fase 5 | Upload logo workspace: migrazione `logo_path`, `UpdateWorkspaceLogoRequest`/`Controller`, `FileUploadTest`. | [capitolo-2.md](../laravel-testing/docs/chapters/chapter-2/capitolo-2.md) |
-| `chapter-02-step-06` | 2, Fase 6 | `RoleDatasetTest`, `ApiSnapshotTest` + snapshot. 31 test verdi. | [capitolo-2.md](../laravel-testing/docs/chapters/chapter-2/capitolo-2.md) |
-| `chapter-02` | 2 - Feature test che danno fiducia | Capitolo completo. | [capitolo-2.md](../laravel-testing/docs/chapters/chapter-2/capitolo-2.md) |
-| `chapter-03-step-02` | 3, Fase 2 | `TaskFactory` con stati `completed()`/`archived()`. | [capitolo-3.md](../laravel-testing/docs/chapters/chapter-3/capitolo-3.md) |
-| `chapter-03-step-03` | 3, Fase 3 | `FactoryGraphTest` creato: grafo completo, catena ridondante, `has()`/`for()`. | [capitolo-3.md](../laravel-testing/docs/chapters/chapter-3/capitolo-3.md) |
-| `chapter-03-step-04` | 3, Fase 4 | `FactoryGraphTest` esteso con `sequence()`. 39 test verdi. | [capitolo-3.md](../laravel-testing/docs/chapters/chapter-3/capitolo-3.md) |
-| `chapter-03` | 3 - Factory e stati realistici | Capitolo completo. | [capitolo-3.md](../laravel-testing/docs/chapters/chapter-3/capitolo-3.md) |
-| `chapter-04-step-01` | 4, Fase 1 | `Actions/CompleteTask` estratta (senza evento ne' guardia); `CompleteTaskController` delega. | [capitolo-4.md](../laravel-testing/docs/chapters/chapter-4/capitolo-4.md) |
-| `chapter-04-step-02` | 4, Fase 2 | `Actions/InviteUserToWorkspace` (solo pivot), `InviteUserToWorkspaceTest`. | [capitolo-4.md](../laravel-testing/docs/chapters/chapter-4/capitolo-4.md) |
-| `chapter-04-step-03` | 4, Fase 3 | `PaymentGateway`, `PaymentFailedException`, `ActivateSubscription`, migrazione `subscribed_at`, `ActivateSubscriptionTest`. | [capitolo-4.md](../laravel-testing/docs/chapters/chapter-4/capitolo-4.md) |
-| `chapter-04-step-04` | 4, Fase 4 | `CompleteTaskActionTest` (solo test, nessun nuovo codice applicativo). | [capitolo-4.md](../laravel-testing/docs/chapters/chapter-4/capitolo-4.md) |
-| `chapter-04-step-05` | 4, Fase 5 | `MemberNotifier`, `ActivityRecorder`, `ArchiveProjectTasks`, `ArchiveProject`, migrazione `archived_at`. 47 test verdi. | [capitolo-4.md](../laravel-testing/docs/chapters/chapter-4/capitolo-4.md) |
-| `chapter-04` | 4 - Testare action e use case | Capitolo completo. | [capitolo-4.md](../laravel-testing/docs/chapters/chapter-4/capitolo-4.md) |
-| `chapter-05-step-02` | 5, Fase 2 | `Mail/WorkspaceInvitationMail` + vista; `InviteUserToWorkspace` modificata (mail + guardia). | [capitolo-5.md](../laravel-testing/docs/chapters/chapter-5/capitolo-5.md) |
-| `chapter-05-step-03` | 5, Fase 3 | `TaskAssignedNotification`+`AssignTask`; `TaskStatusChanged`+`CompleteTask` modificata; retrofit di `FragileCompleteTaskTest` e snapshot per la colonna `assigned_to`. | [capitolo-5.md](../laravel-testing/docs/chapters/chapter-5/capitolo-5.md) |
-| `chapter-05-step-04` | 5, Fase 4 | `GenerateProjectReport` (scheletro), `QueueProjectReport`, `QueueProjectReportTest`. | [capitolo-5.md](../laravel-testing/docs/chapters/chapter-5/capitolo-5.md) |
-| `chapter-05-step-05` | 5, Fase 5 | `WebhookNotifier`, `WebhookNotifierTest`. 56 test verdi. | [capitolo-5.md](../laravel-testing/docs/chapters/chapter-5/capitolo-5.md) |
-| `chapter-05` | 5 - Fake di mail, notification, queue, event | Capitolo completo. | [capitolo-5.md](../laravel-testing/docs/chapters/chapter-5/capitolo-5.md) |
-| `chapter-06-step-01` | 6, Fase 1 | `GenerateProjectReport::handle()` reale, `ProjectReport`, migrazione `project_reports`. | [capitolo-6.md](../laravel-testing/docs/chapters/chapter-6/capitolo-6.md) |
-| `chapter-06-step-02` | 6, Fase 2 | `WeeklySummaryReporter`, `SendWeeklyWorkspaceSummary`. | [capitolo-6.md](../laravel-testing/docs/chapters/chapter-6/capitolo-6.md) |
-| `chapter-06-step-03` | 6, Fase 3 | `ExternalSyncService`, `SyncFailureNotifier`, `SyncWorkspaceWithExternalService` (senza middleware). | [capitolo-6.md](../laravel-testing/docs/chapters/chapter-6/capitolo-6.md) |
-| `chapter-06-step-04` | 6, Fase 4 | `ExportWorkspaceData`, `DeliverWorkspaceExport`, `ExportReporter`, `ExportWorkspace` (chain), `ExportAllWorkspaces` (batch). | [capitolo-6.md](../laravel-testing/docs/chapters/chapter-6/capitolo-6.md) |
-| `chapter-06-step-05` | 6, Fase 5 | `SyncWorkspaceWithExternalService` + `middleware()` con `WithoutOverlapping`. 67 test verdi. | [capitolo-6.md](../laravel-testing/docs/chapters/chapter-6/capitolo-6.md) |
-| `chapter-06` | 6 - Testare job e fallimenti | Capitolo completo. | [capitolo-6.md](../laravel-testing/docs/chapters/chapter-6/capitolo-6.md) |
-| `chapter-07-step-02` | 7, Fase 2 | Regressione TICKET-4821: `Task::scopeNotArchived`, fix `ListProjectTasksController`, `ArchivedTasksVisibilityTest`. | [capitolo-7.md](../laravel-testing/docs/chapters/chapter-7/capitolo-7.md) |
-| `chapter-07-step-03` | 7, Fase 3 | Regressione TICKET-5099: guardia di idempotenza in `CompleteTask::handle()`, `DuplicateTaskCompletionTest`. 69 test verdi. | [capitolo-7.md](../laravel-testing/docs/chapters/chapter-7/capitolo-7.md) |
-| `chapter-07` | 7 - Test di regressione su bug reali | Capitolo completo. | [capitolo-7.md](../laravel-testing/docs/chapters/chapter-7/capitolo-7.md) |
-| `chapter-08` | 8 - Rendere la suite veloce | Nessun codice (tutte le fasi text-only: profiling, DB, parallelizzazione, dipendenze esterne, esecuzione selettiva sono trattate a livello di prosa/CLI). | [capitolo-8.md](../laravel-testing/docs/chapters/chapter-8/capitolo-8.md) |
-| `chapter-09` | 9 - Checklist CI | Nessun codice (il workflow GitHub Actions mostrato nel libro e' un artefatto illustrativo, non applicato al repository). | [capitolo-9.md](../laravel-testing/docs/chapters/chapter-9/capitolo-9.md) |
-| `chapter-10` | 10 - Conclusione | Nessun codice (capitolo editoriale). | [capitolo-10.md](../laravel-testing/docs/chapters/chapter-10/capitolo-10.md) |
-| `chapter-11` | 11 - Mutation testing e qualita' reale dei test | Nessun codice (esempi illustrativi non applicati a `code/`; `pest-plugin-mutate` presente in `composer.lock` solo come dipendenza transitiva obbligatoria di Pest 4.7). | [capitolo-11.md](../laravel-testing/docs/chapters/chapter-11/capitolo-11.md) |
-| `maintenance-chapter-04-addendum` | Manutenzione (post-libro, cap. 4) | `WorkspaceRole::canUpdateProjects()`, `ProjectPolicy` delega alla regola pura, primo vero test in `tests/Unit/WorkspaceRoleTest.php`. 70 test verdi (69 feature + 1 unit). | [capitolo-4.md](../laravel-testing/docs/chapters/chapter-4/capitolo-4.md) |
-| `final` | - | Stato finale, identico a `maintenance-chapter-04-addendum`: corrisponde esattamente a `code/` nel repository del libro. | - |
+| Tag | Chapter/Stage | Description |
+|---|---|---|
+| `chapter-00` | 0 - Introduction | No application code: minimal Laravel skeleton (configuration, users/cache/jobs migrations, and the vanilla User model). Editorial chapter. |
+| `chapter-01-step-01` | 1, Step 1 | Opening scenario and the fragile-test problem: enum, models, migrations, initial factories, inline `CompleteTaskController`, `FragileCompleteTaskTest`, and `CompleteTaskTest`. |
+| `chapter-01-step-04` | 1, Step 4 | Pest versus PHPUnit: `CompleteTaskPhpUnitTest`, the same scenario in PHPUnit style. |
+| `chapter-01` | 1 - Test behavior, not implementation | Complete chapter. |
+| `chapter-02-step-01` | 2, Step 1 | Sanctum, `User` (`HasApiTokens`, `belongsToWorkspace`, and `roleIn`), `EnsureProjectMember`, `routes/api.php`, and `Auth/AuthenticationTest`. |
+| `chapter-02-step-02` | 2, Step 2 | `ListProjectTasksController` (without archived-task filtering), project page, `StoreProjectController`, `EnsureWorkspaceMember`, and `ResponseAssertionsTest`. |
+| `chapter-02-step-03` | 2, Step 3 | `StoreTaskRequest` and `StoreTaskController`, plus `TaskValidationTest` (including the false positive). |
+| `chapter-02-step-04` | 2, Step 4 | Inline `ProjectPolicy`, `UpdateProjectController`, and `AccessControlTest`. |
+| `chapter-02-step-05` | 2, Step 5 | Workspace-logo upload: `logo_path` migration, `UpdateWorkspaceLogoRequest`, controller, and `FileUploadTest`. |
+| `chapter-02-step-06` | 2, Step 6 | `RoleDatasetTest`, `ApiSnapshotTest`, and its snapshot. 31 passing tests. |
+| `chapter-02` | 2 - Feature tests that build confidence | Complete chapter. |
+| `chapter-03-step-02` | 3, Step 2 | `TaskFactory` states: `completed()` and `archived()`. |
+| `chapter-03-step-03` | 3, Step 3 | `FactoryGraphTest` created: complete graph, redundant chain, `has()`, and `for()`. |
+| `chapter-03-step-04` | 3, Step 4 | `FactoryGraphTest` extended with `sequence()`. 39 passing tests. |
+| `chapter-03` | 3 - Factories and realistic states | Complete chapter. |
+| `chapter-04-step-01` | 4, Step 1 | `Actions/CompleteTask` extracted (without event or guard); `CompleteTaskController` delegates to it. |
+| `chapter-04-step-02` | 4, Step 2 | `Actions/InviteUserToWorkspace` (pivot only) and `InviteUserToWorkspaceTest`. |
+| `chapter-04-step-03` | 4, Step 3 | `PaymentGateway`, `PaymentFailedException`, `ActivateSubscription`, `subscribed_at` migration, and `ActivateSubscriptionTest`. |
+| `chapter-04-step-04` | 4, Step 4 | `CompleteTaskActionTest` only; no new application code. |
+| `chapter-04-step-05` | 4, Step 5 | `MemberNotifier`, `ActivityRecorder`, `ArchiveProjectTasks`, `ArchiveProject`, and the `archived_at` migration. 47 passing tests. |
+| `chapter-04` | 4 - Testing actions and use cases | Complete chapter. |
+| `chapter-05-step-02` | 5, Step 2 | `WorkspaceInvitationMail` and view; `InviteUserToWorkspace` updated with mail delivery and a guard. |
+| `chapter-05-step-03` | 5, Step 3 | `TaskAssignedNotification` and `AssignTask`; `TaskStatusChanged` and `CompleteTask` updated; `FragileCompleteTaskTest` retrofitted and snapshot updated for `assigned_to`. |
+| `chapter-05-step-04` | 5, Step 4 | `GenerateProjectReport` skeleton, `QueueProjectReport`, and `QueueProjectReportTest`. |
+| `chapter-05-step-05` | 5, Step 5 | `WebhookNotifier` and `WebhookNotifierTest`. 56 passing tests. |
+| `chapter-05` | 5 - Faking mail, notifications, queues, and events | Complete chapter. |
+| `chapter-06-step-01` | 6, Step 1 | Real `GenerateProjectReport::handle()`, `ProjectReport`, and the `project_reports` migration. |
+| `chapter-06-step-02` | 6, Step 2 | `WeeklySummaryReporter` and `SendWeeklyWorkspaceSummary`. |
+| `chapter-06-step-03` | 6, Step 3 | `ExternalSyncService`, `SyncFailureNotifier`, and `SyncWorkspaceWithExternalService` without middleware. |
+| `chapter-06-step-04` | 6, Step 4 | `ExportWorkspaceData`, `DeliverWorkspaceExport`, `ExportReporter`, `ExportWorkspace` (chain), and `ExportAllWorkspaces` (batch). |
+| `chapter-06-step-05` | 6, Step 5 | `SyncWorkspaceWithExternalService` with `middleware()` and `WithoutOverlapping`. 67 passing tests. |
+| `chapter-06` | 6 - Testing jobs and failures | Complete chapter. |
+| `chapter-07-step-02` | 7, Step 2 | TICKET-4821 regression: `Task::scopeNotArchived`, `ListProjectTasksController` fix, and `ArchivedTasksVisibilityTest`. |
+| `chapter-07-step-03` | 7, Step 3 | TICKET-5099 regression: idempotency guard in `CompleteTask::handle()` and `DuplicateTaskCompletionTest`. 69 passing tests. |
+| `chapter-07` | 7 - Regression tests for real bugs | Complete chapter. |
+| `chapter-08` | 8 - Making the suite fast | No code: all stages are text-only (profiling, database, parallelization, external dependencies, and selective execution are treated in prose and CLI examples). |
+| `chapter-09` | 9 - CI checklist | No code: the GitHub Actions workflow shown in the book is illustrative and not applied to this repository. |
+| `chapter-10` | 10 - Conclusion | No code; editorial chapter. |
+| `chapter-11` | 11 - Mutation testing and real test quality | No code: illustrative examples are not applied to `code/`; `pest-plugin-mutate` is in `composer.lock` only as a transitive dependency required by Pest 4.7. |
+| `maintenance-chapter-04-addendum` | Maintenance (post-book, chapter 4) | `WorkspaceRole::canUpdateProjects()`, `ProjectPolicy` delegates to the pure rule, and the first real unit test in `tests/Unit/WorkspaceRoleTest.php`. 70 passing tests (69 feature and 1 unit). |
+| `maintenance-enum-case-bindings` | Maintenance (post-book) | `WorkspaceRole` and `TaskStatus` are passed as enum cases in queries, pivot operations, and JSON assertions that accept backed enums. 70 passing tests. |
+| `final` | - | Final state, identical to `maintenance-enum-case-bindings`; includes the maintenance revision that passes enum cases directly to compatible Laravel APIs. | - |
 
-## File non riconducibili a un capitolo specifico
+## Files not attributable to a specific chapter
 
-Nessuno. Ogni file della codebase finale e' stato attribuito a un capitolo o
-fase secondo la tabella sopra, oppure classificato come scaffold pre-capitolo-1
-(config di framework, migrazioni users/cache/jobs, modello `User` vanilla,
-viste/asset di default, ecc., tutti nel tag `chapter-00`).
+None. Every final-codebase file is assigned to a chapter or stage in the table
+above, or classified as pre-chapter-1 scaffold (framework configuration,
+users/cache/jobs migrations, default User model, and default views/assets at
+`chapter-00`).

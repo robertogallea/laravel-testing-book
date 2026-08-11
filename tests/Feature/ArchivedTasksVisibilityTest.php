@@ -14,7 +14,7 @@ use Laravel\Sanctum\Sanctum;
 it('does not include archived tasks in the project task listing', function () {
     $user = User::factory()->create();
     $workspace = Workspace::factory()->create();
-    $workspace->members()->attach($user, ['role' => WorkspaceRole::Member->value]);
+    $workspace->members()->attach($user, ['role' => WorkspaceRole::Member]);
     $project = Project::factory()->for($workspace)->create();
 
     $active = Task::factory()->for($project)->inProgress()->create();
@@ -27,5 +27,5 @@ it('does not include archived tasks in the project task listing', function () {
     $response->assertOk();
     $response->assertJsonCount(1);
     $response->assertJsonFragment(['id' => $active->id]);
-    $response->assertJsonMissing(['status' => TaskStatus::Archived->value]);
+    $response->assertJsonMissing(['status' => TaskStatus::Archived]);
 });

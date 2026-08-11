@@ -8,7 +8,7 @@ use App\Models\Workspace;
 it('lets a workspace member open the project page', function () {
     $user = User::factory()->create();
     $workspace = Workspace::factory()->create();
-    $workspace->members()->attach($user, ['role' => WorkspaceRole::Member->value]);
+    $workspace->members()->attach($user, ['role' => WorkspaceRole::Member]);
     $project = Project::factory()->for($workspace)->create();
 
     $response = $this->actingAs($user)
@@ -32,7 +32,7 @@ it('blocks a non-member from the project page', function () {
 it('lets a member update a project of their workspace', function () {
     $user = User::factory()->create();
     $workspace = Workspace::factory()->create();
-    $workspace->members()->attach($user, ['role' => WorkspaceRole::Member->value]);
+    $workspace->members()->attach($user, ['role' => WorkspaceRole::Member]);
     $project = Project::factory()->for($workspace)->create(['name' => 'Old name']);
 
     $response = $this->actingAs($user)
@@ -48,7 +48,7 @@ it('lets a member update a project of their workspace', function () {
 it('forbids a guest from updating a project', function () {
     $guest = User::factory()->create();
     $workspace = Workspace::factory()->create();
-    $workspace->members()->attach($guest, ['role' => WorkspaceRole::Guest->value]);
+    $workspace->members()->attach($guest, ['role' => WorkspaceRole::Guest]);
     $project = Project::factory()->for($workspace)->create(['name' => 'Old name']);
 
     $response = $this->actingAs($guest)
@@ -65,7 +65,7 @@ it('forbids a guest from updating a project', function () {
 it('checks the policy in isolation (naive version)', function () {
     $guest = User::factory()->create();
     $workspace = Workspace::factory()->create();
-    $workspace->members()->attach($guest, ['role' => WorkspaceRole::Guest->value]);
+    $workspace->members()->attach($guest, ['role' => WorkspaceRole::Guest]);
     $project = Project::factory()->for($workspace)->create();
 
     // Queries the rule directly, without going through the route: it stays green

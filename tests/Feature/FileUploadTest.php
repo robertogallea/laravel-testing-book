@@ -11,7 +11,7 @@ it('stores a valid workspace logo', function () {
 
     $user = User::factory()->create();
     $workspace = Workspace::factory()->create();
-    $workspace->members()->attach($user, ['role' => WorkspaceRole::Member->value]);
+    $workspace->members()->attach($user, ['role' => WorkspaceRole::Member]);
 
     $file = UploadedFile::fake()->image('logo.png');
 
@@ -30,7 +30,7 @@ it('rejects a logo that is not an image', function () {
 
     $user = User::factory()->create();
     $workspace = Workspace::factory()->create();
-    $workspace->members()->attach($user, ['role' => WorkspaceRole::Member->value]);
+    $workspace->members()->attach($user, ['role' => WorkspaceRole::Member]);
 
     $file = UploadedFile::fake()->create('document.pdf', 100, 'application/pdf');
 
@@ -46,7 +46,7 @@ it('rejects a logo that is too large', function () {
 
     $user = User::factory()->create();
     $workspace = Workspace::factory()->create();
-    $workspace->members()->attach($user, ['role' => WorkspaceRole::Member->value]);
+    $workspace->members()->attach($user, ['role' => WorkspaceRole::Member]);
 
     // 2 MB: above the 1 MB limit (max:1024 KB).
     $file = UploadedFile::fake()->image('huge.png')->size(2048);

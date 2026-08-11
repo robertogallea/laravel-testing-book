@@ -19,7 +19,7 @@ it('archives the project and its tasks', function () {
     (new ArchiveProject(new ArchiveProjectTasks, $notifier, $recorder))->handle($project);
 
     expect($project->fresh()->archived_at)->not->toBeNull();
-    expect($project->tasks()->where('status', '!=', TaskStatus::Archived->value)->count())->toBe(0);
+    expect($project->tasks()->where('status', '!=', TaskStatus::Archived)->count())->toBe(0);
 });
 
 it('runs the steps in the correct order', function () {

@@ -10,7 +10,7 @@ use App\Models\Workspace;
 it('marks a task as completed', function () {
     $user = User::factory()->create();
     $workspace = Workspace::factory()->create();
-    $workspace->members()->attach($user, ['role' => WorkspaceRole::Member->value]);
+    $workspace->members()->attach($user, ['role' => WorkspaceRole::Member]);
     $project = Project::factory()->for($workspace)->create();
     $task = Task::factory()->for($project)->inProgress()->create();
 

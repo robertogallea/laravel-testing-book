@@ -34,7 +34,7 @@ it('allows access to a public route without authentication', function () {
 it('authenticates a user on the web guard with actingAs', function () {
     $user = User::factory()->create();
     $workspace = Workspace::factory()->create();
-    $workspace->members()->attach($user, ['role' => WorkspaceRole::Member->value]);
+    $workspace->members()->attach($user, ['role' => WorkspaceRole::Member]);
     $project = Project::factory()->for($workspace)->create();
     $task = Task::factory()->for($project)->inProgress()->create();
 
@@ -47,7 +47,7 @@ it('authenticates a user on the web guard with actingAs', function () {
 it('authenticates a user via an API token with Sanctum', function () {
     $user = User::factory()->create();
     $workspace = Workspace::factory()->create();
-    $workspace->members()->attach($user, ['role' => WorkspaceRole::Member->value]);
+    $workspace->members()->attach($user, ['role' => WorkspaceRole::Member]);
     $project = Project::factory()->for($workspace)->create();
 
     // Same user identity, but authenticated as if it came from an API client.
@@ -61,7 +61,7 @@ it('authenticates a user via an API token with Sanctum', function () {
 it('authenticates a workspace owner', function () {
     $user = User::factory()->create();
     $workspace = Workspace::factory()->create();
-    $workspace->members()->attach($user, ['role' => WorkspaceRole::Owner->value]);
+    $workspace->members()->attach($user, ['role' => WorkspaceRole::Owner]);
     $project = Project::factory()->for($workspace)->create();
     $task = Task::factory()->for($project)->inProgress()->create();
 
@@ -74,7 +74,7 @@ it('authenticates a workspace owner', function () {
 it('authenticates a workspace member', function () {
     $user = User::factory()->create();
     $workspace = Workspace::factory()->create();
-    $workspace->members()->attach($user, ['role' => WorkspaceRole::Member->value]);
+    $workspace->members()->attach($user, ['role' => WorkspaceRole::Member]);
     $project = Project::factory()->for($workspace)->create();
     $task = Task::factory()->for($project)->inProgress()->create();
 
@@ -87,7 +87,7 @@ it('authenticates a workspace member', function () {
 it('authenticates a workspace guest', function () {
     $user = User::factory()->create();
     $workspace = Workspace::factory()->create();
-    $workspace->members()->attach($user, ['role' => WorkspaceRole::Guest->value]);
+    $workspace->members()->attach($user, ['role' => WorkspaceRole::Guest]);
     $project = Project::factory()->for($workspace)->create();
     $task = Task::factory()->for($project)->inProgress()->create();
 

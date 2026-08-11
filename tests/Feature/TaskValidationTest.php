@@ -8,7 +8,7 @@ use App\Models\Workspace;
 it('rejects a task without a title', function () {
     $user = User::factory()->create();
     $workspace = Workspace::factory()->create();
-    $workspace->members()->attach($user, ['role' => WorkspaceRole::Member->value]);
+    $workspace->members()->attach($user, ['role' => WorkspaceRole::Member]);
     $project = Project::factory()->for($workspace)->create();
 
     $response = $this->actingAs($user)
@@ -21,7 +21,7 @@ it('rejects a task without a title', function () {
 it('uses the custom validation message for a missing title', function () {
     $user = User::factory()->create();
     $workspace = Workspace::factory()->create();
-    $workspace->members()->attach($user, ['role' => WorkspaceRole::Member->value]);
+    $workspace->members()->attach($user, ['role' => WorkspaceRole::Member]);
     $project = Project::factory()->for($workspace)->create();
 
     $response = $this->actingAs($user)
@@ -35,7 +35,7 @@ it('uses the custom validation message for a missing title', function () {
 it('accepts a task with valid data', function () {
     $user = User::factory()->create();
     $workspace = Workspace::factory()->create();
-    $workspace->members()->attach($user, ['role' => WorkspaceRole::Member->value]);
+    $workspace->members()->attach($user, ['role' => WorkspaceRole::Member]);
     $project = Project::factory()->for($workspace)->create();
 
     $response = $this->actingAs($user)
@@ -52,7 +52,7 @@ it('accepts a task with valid data', function () {
 it('looks like it tests validation but proves nothing (false positive)', function () {
     $user = User::factory()->create();
     $workspace = Workspace::factory()->create();
-    $workspace->members()->attach($user, ['role' => WorkspaceRole::Member->value]);
+    $workspace->members()->attach($user, ['role' => WorkspaceRole::Member]);
     $project = Project::factory()->for($workspace)->create();
 
     // I submit invalid data, but then settle for an assertion that does not check

@@ -9,7 +9,7 @@ use App\Models\Workspace;
 it('authenticates a workspace user in any role', function (WorkspaceRole $role) {
     $user = User::factory()->create();
     $workspace = Workspace::factory()->create();
-    $workspace->members()->attach($user, ['role' => $role->value]);
+    $workspace->members()->attach($user, ['role' => $role]);
     $project = Project::factory()->for($workspace)->create();
     $task = Task::factory()->for($project)->inProgress()->create();
 

@@ -14,7 +14,7 @@ it('archives every task of the project', function () {
     (new ArchiveProjectTasks)->handle($project);
 
     $unarchivedCount = $project->tasks()
-        ->where('status', '!=', TaskStatus::Archived->value)
+        ->where('status', '!=', TaskStatus::Archived)
         ->count();
 
     expect($unarchivedCount)->toBe(0);

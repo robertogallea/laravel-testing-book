@@ -11,7 +11,7 @@ use Laravel\Sanctum\Sanctum;
 it('returns the project tasks as structured JSON', function () {
     $user = User::factory()->create();
     $workspace = Workspace::factory()->create();
-    $workspace->members()->attach($user, ['role' => WorkspaceRole::Member->value]);
+    $workspace->members()->attach($user, ['role' => WorkspaceRole::Member]);
     $project = Project::factory()->for($workspace)->create();
     Task::factory()->for($project)->create(['title' => 'Write the report']);
     Task::factory()->for($project)->count(2)->create();
@@ -26,13 +26,13 @@ it('returns the project tasks as structured JSON', function () {
         '*' => ['id', 'title', 'status'],
     ]);
     $response->assertJsonPath('0.title', 'Write the report');
-    $response->assertJsonFragment(['status' => TaskStatus::Draft->value]);
+    $response->assertJsonFragment(['status' => TaskStatus::Draft]);
 });
 
 it('shows the project page with its tasks', function () {
     $user = User::factory()->create();
     $workspace = Workspace::factory()->create();
-    $workspace->members()->attach($user, ['role' => WorkspaceRole::Member->value]);
+    $workspace->members()->attach($user, ['role' => WorkspaceRole::Member]);
     $project = Project::factory()->for($workspace)->create(['name' => 'Website launch']);
     Task::factory()->for($project)->create(['title' => 'Write the content']);
 
@@ -47,7 +47,7 @@ it('shows the project page with its tasks', function () {
 it('redirects with a flash message after creating a project', function () {
     $user = User::factory()->create();
     $workspace = Workspace::factory()->create();
-    $workspace->members()->attach($user, ['role' => WorkspaceRole::Owner->value]);
+    $workspace->members()->attach($user, ['role' => WorkspaceRole::Owner]);
 
     $response = $this->actingAs($user)
         ->post(route('projects.store', $workspace), ['name' => 'New project']);
@@ -61,7 +61,7 @@ it('redirects with a flash message after creating a project', function () {
 it('creates the project in the database and confirms it in the response', function () {
     $user = User::factory()->create();
     $workspace = Workspace::factory()->create();
-    $workspace->members()->attach($user, ['role' => WorkspaceRole::Owner->value]);
+    $workspace->members()->attach($user, ['role' => WorkspaceRole::Owner]);
 
     $response = $this->actingAs($user)
         ->post(route('projects.store', $workspace), ['name' => 'New project']);

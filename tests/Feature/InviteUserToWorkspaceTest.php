@@ -14,7 +14,7 @@ it('adds the invited user to the workspace as a member', function () {
     $this->assertDatabaseHas('user_workspace', [
         'workspace_id' => $workspace->id,
         'user_id' => $user->id,
-        'role' => WorkspaceRole::Member->value,
+        'role' => WorkspaceRole::Member,
     ]);
     $this->assertDatabaseCount('user_workspace', 1);
 });

@@ -10,14 +10,14 @@ use Illuminate\Database\Eloquent\Factories\Sequence;
 
 it('builds a complete workspace graph in one expression', function () {
     $workspace = Workspace::factory()
-        ->hasAttached(User::factory(), ['role' => WorkspaceRole::Owner->value], 'members')
-        ->hasAttached(User::factory()->count(3), ['role' => WorkspaceRole::Member->value], 'members')
+        ->hasAttached(User::factory(), ['role' => WorkspaceRole::Owner], 'members')
+        ->hasAttached(User::factory()->count(3), ['role' => WorkspaceRole::Member], 'members')
         ->has(Project::factory()->count(2))
         ->create();
 
     expect($workspace->members()->count())->toBe(4);
-    expect($workspace->members()->wherePivot('role', WorkspaceRole::Owner->value)->count())->toBe(1);
-    expect($workspace->members()->wherePivot('role', WorkspaceRole::Member->value)->count())->toBe(3);
+    expect($workspace->members()->wherePivot('role', WorkspaceRole::Owner)->count())->toBe(1);
+    expect($workspace->members()->wherePivot('role', WorkspaceRole::Member)->count())->toBe(3);
     expect($workspace->projects()->count())->toBe(2);
 });
 
@@ -106,15 +106,15 @@ it('varies pivot role with a sequence in hasAttached', function () {
         ->hasAttached(
             User::factory()->count(3),
             new Sequence(
-                ['role' => WorkspaceRole::Owner->value],
-                ['role' => WorkspaceRole::Member->value],
-                ['role' => WorkspaceRole::Guest->value],
+                ['role' => WorkspaceRole::Owner],
+                ['role' => WorkspaceRole::Member],
+                ['role' => WorkspaceRole::Guest],
             ),
             'members'
         )
         ->create();
 
-    expect($workspace->members()->wherePivot('role', WorkspaceRole::Owner->value)->count())->toBe(1);
-    expect($workspace->members()->wherePivot('role', WorkspaceRole::Member->value)->count())->toBe(1);
-    expect($workspace->members()->wherePivot('role', WorkspaceRole::Guest->value)->count())->toBe(1);
+    expect($workspace->members()->wherePivot('role', WorkspaceRole::Owner)->count())->toBe(1);
+    expect($workspace->members()->wherePivot('role', WorkspaceRole::Member)->count())->toBe(1);
+    expect($workspace->members()->wherePivot('role', WorkspaceRole::Guest)->count())->toBe(1);
 });

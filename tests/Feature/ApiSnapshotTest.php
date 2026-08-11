@@ -16,7 +16,7 @@ it('keeps the project tasks API response stable', function () {
 
     $user = User::factory()->create();
     $workspace = Workspace::factory()->create(['name' => 'Acme']);
-    $workspace->members()->attach($user, ['role' => WorkspaceRole::Member->value]);
+    $workspace->members()->attach($user, ['role' => WorkspaceRole::Member]);
     $project = Project::factory()->for($workspace)->create(['name' => 'Website']);
     Task::factory()->for($project)->create(['title' => 'Draft the content', 'status' => TaskStatus::Draft]);
     Task::factory()->for($project)->create(['title' => 'Review the design', 'status' => TaskStatus::InProgress]);

@@ -29,7 +29,7 @@ class Task extends Model
      */
     public function scopeNotArchived(Builder $query): Builder
     {
-        return $query->where('status', '!=', TaskStatus::Archived->value);
+        return $query->where('status', '!=', TaskStatus::Archived);
     }
 
     /**

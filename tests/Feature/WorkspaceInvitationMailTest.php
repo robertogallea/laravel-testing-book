@@ -27,7 +27,7 @@ it('does not send a new mail when the user is already a member of the workspace'
 
     $workspace = Workspace::factory()->create();
     $user = User::factory()->create();
-    $workspace->members()->attach($user, ['role' => WorkspaceRole::Member->value]);
+    $workspace->members()->attach($user, ['role' => WorkspaceRole::Member]);
 
     (new InviteUserToWorkspace)->handle($workspace, $user, WorkspaceRole::Member);
 
